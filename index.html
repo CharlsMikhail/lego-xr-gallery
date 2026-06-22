@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta http-equiv="origin-trial" content="" />
+    <title>LEGO XR Gallery</title>
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0d14; }
+      #root { width: 100%; height: 100%; }
+
+      /* Fallback visible si React no monta — el Quest lo verá si hay error de JS */
+      #fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: white;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        padding: 40px;
+        gap: 16px;
+      }
+      #fallback h1 { font-size: 24px; }
+      #fallback p  { font-size: 15px; opacity: 0.6; max-width: 340px; line-height: 1.6; }
+      #fallback code { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <!-- Fallback: se oculta cuando React monta correctamente -->
+    <div id="fallback">
+      <div style="font-size:48px">⚙️</div>
+      <h1>LEGO XR Gallery</h1>
+      <p>Cargando aplicación…</p>
+      <p id="err-msg" style="color:#ff8080;font-size:13px;display:none"></p>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+
+    <script>
+      // Si React monta OK, ocultar el fallback
+      window.__hideAppFallback = function() {
+        var f = document.getElementById('fallback');
+        if (f) f.style.display = 'none';
+      };
+      // Si hay error de módulo, mostrarlo
+      window.addEventListener('error', function(e) {
+        var m = document.getElementById('err-msg');
+        if (m) { m.style.display = 'block'; m.textContent = 'Error: ' + e.message; }
+      });
+    </script>
+  </body>
+</html>
